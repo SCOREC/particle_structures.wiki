@@ -1,3 +1,5 @@
+The following instructions apply to the SCOREC systems with NVIDIA Pascal GPUs (`blockade` and `pachisi`).
+
 ## Kokkos
 
 Build Kokkos with the serial and CUDA backends with debugging (bounds checking) and profiling (integration with kokkos-tools) enabled.
