@@ -56,7 +56,7 @@ make install -j8 # this takes a few minutes
 Setup the environment - the following assumes that the kokkos and omega_h build environments were setup
 
 ```
-export CMAKE_PREFIX_PATH=$kk:$oh:$CMAKE_PREFIX_PATH
+export CMAKE_PREFIX_PATH=$kk:$CMAKE_PREFIX_PATH
 export ps=$root/build-ps-cuda-rhel7/install
 ```
 
