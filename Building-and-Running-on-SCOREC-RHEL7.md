@@ -1,4 +1,4 @@
-The following instructions apply to the SCOREC systems with NVIDIA Pascal GPUs (`blockade` and `pachisi`).
+The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA Pascal GPUs (`blockade` and `pachisi`).
 
 ## Kokkos
 
