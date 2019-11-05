@@ -66,4 +66,5 @@ mkdir build-ps-cuda-rhel7
 cd !$
 cmake ../particle_structures -DCMAKE_CXX_COMPILER=mpicxx -DENABLE_KOKKOS=ON -DCMAKE_BUILD_TYPE=DEBUG -DCMAKE_INSTALL_PREFIX=$ps
 make install -j8
+ctest # all tests should pass
 ```
