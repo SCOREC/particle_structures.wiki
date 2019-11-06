@@ -13,6 +13,7 @@ export PATH=$cuda/bin:$PATH
 export LD_LIBRARY_PATH=$cuda/lib64:$LD_LIBRARY_PATH
 export root=$PWD
 export kk=$root/build-kokkos-cuda-debug-profile-rhel7/install/ # this is where kokkos will be installed
+export kk=$root/kokkos
 ```
 
 Clone the repo, run cmake, then build and install.
