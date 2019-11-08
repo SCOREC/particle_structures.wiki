@@ -29,6 +29,13 @@ cmake ../kokkos -DCMAKE_CXX_COMPILER=$root/kokkos/bin/nvcc_wrapper -DCMAKE_CXX_F
 make install -j8
 ```
 
+### Note:
+For desktop with other types of GPU, the `cmake` flag, `-DKOKKOS_ARCH=Pascal61`, could be changed to accommodate the specific GPU architecture.
+* Check the GPU type, using `nvidia-smi` command; the output contains the GPU type. 
+* Find the corresponding GPU architecture according to this [nvidia web page](https://developer.nvidia.com/cuda-gpus#compute), or the article [`Matching SM architectures (CUDA arch and CUDA gencode) for various NVIDIA cards`](https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/).
+* Refer to kokkos [CMakelist.txt](https://github.com/kokkos/kokkos/blob/2983b80d9aeafabb81f2c8c1c5a49b40cc0856cb/Makefile.kokkos#L6-L13) file, to set the corresponding `cmake` flag. For example, GTX970 has a Maxwell architecture with compute capability `5.2`, the cmake flag is set as `-DKOKKOS_ARCH=Maxwell52`.
+
+
 ## Omega_h
 
 Setup the environment - the following assumes that the kokkos build environment was setup
@@ -50,6 +57,9 @@ cd !$
 cmake ../omega_h/ -DCMAKE_INSTALL_PREFIX=$oh -DBUILD_SHARED_LIBS=OFF -DOmega_h_USE_CUDA=on -DOmega_h_CUDA_ARCH=sm_61 -DOmega_h_USE_MPI=on -DCMAKE_CXX_COMPILER=`which mpicxx` -DOmega_h_USE_Kokkos=ON -DKokkos_PREFIX=$kk/lib/CMake/
 make install -j8 # this takes a few minutes
 ```
+
+### Note:
+As explained in `Kokkos` build section, change the `SM` cmake flag, `-DOmega_h_CUDA_ARCH=sm_61`, according to the GPU type if different from above build instruction. You should be able to find the `sm` flag for the specific GPU in this [nvidia web page](https://developer.nvidia.com/cuda-gpus#compute) , where the `sm` number is the same as `compute capability`. For example, GTX970 has a `compute capability` of `5.2`, hence the cmake flag should be set as `-DOmega_h_CUDA_ARCH=sm_52`.
 
 ## particle_structures
 
