@@ -1,4 +1,4 @@
-The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs.  Specific instructions are given for Pascal (e.g., in the `blockade` and `pachisi` systems) and Maxwell cards.
+The following instructions apply to the SCOREC RedHat 7 systems with NVIDIA GPUs.  Specific instructions are given for Pascal (e.g., in the `pachisi` system) and Maxwell cards.
 
 ## Kokkos
 
